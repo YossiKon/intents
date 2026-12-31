@@ -8,7 +8,8 @@
 language: "he"
 data:
   - sentences:
-      - "(פתח[י]|תפתח[י]) [את] [ה]{cover_classes:device_class} ב{area}"
+      - "(<open>|<raise>) [את] [כל] [ה]{cover_classes:device_class} <in_area>"
+      - "(<open>|<raise>) [את] {cover_classes:device_class} ה{area}"
     example: "פתח את הווילונות בסלון"
     inferred_domain: "cover"
     response: "cover_device_class"

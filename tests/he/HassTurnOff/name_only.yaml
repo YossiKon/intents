@@ -5,7 +5,22 @@ language: "he"
 entities:
   - name: "אור ראשי"
     domain: "light"
+  - name: "מנורת שולחן"
+    domain: "light"
+  - name: "אורות גינה"
+    domain: "switch"
+  - name: "רדיו"
+    domain: "media_player"
   - name: "וילון"
+    domain: "cover"
+  - name: "תריס"
+    domain: "cover"
+  - name: "דלת מוסך"
+    domain: "cover"
+  # the same name for a cover and a switch: "close" goes to the cover
+  - name: "שער"
+    domain: "switch"
+  - name: "שער"
     domain: "cover"
 
 tests:
@@ -21,12 +36,60 @@ tests:
       name: "אור ראשי"
     response: "אור ראשי כובה"
 
+  - sentences:
+      - "סגור את הרדיו"
+      - "סגרי את הרדיו"
+      - "לסגור את הרדיו"
+      - "תסגור את הרדיו"
+      - "תסגרי את הרדיו"
+    slots:
+      name: "רדיו"
+    response: "רדיו כובה"
+
+  # the reply agrees with the name: feminine, plural
+  - sentences:
+      - "תכבה לי את מנורת שולחן"
+    slots:
+      name: "מנורת שולחן"
+    response: "מנורת שולחן כובתה"
+
+  - sentences:
+      - "תכבה את אורות גינה"
+    slots:
+      name: "אורות גינה"
+    response: "אורות גינה כובו"
+
   # covers
   - sentences:
       - "סגור את וילון"
       - "סיגרי את וילון"
       - "תסגור את וילון"
       - "תסגרי את וילון"
+      - "לסגור את הוילון"
     slots:
       name: "וילון"
     response: "וילון נסגר"
+
+  - sentences:
+      - "סגור את התריס"
+      - "הורד את התריס"
+      - "הורידי את התריס"
+      - "להוריד את התריס"
+      - "תוריד את התריס"
+      - "תורידי את התריס"
+    slots:
+      name: "תריס"
+    response: "תריס נסגר"
+
+  - sentences:
+      - "סגור את השער"
+      - "תסגור את השער"
+    slots:
+      name: "שער"
+    response: "שער נסגר"
+
+  - sentences:
+      - "תסגור לי את דלת מוסך"
+    slots:
+      name: "דלת מוסך"
+    response: "דלת מוסך נסגרה"

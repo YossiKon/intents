@@ -1,0 +1,21 @@
+---
+# HassTurnOff - device_class_cover
+
+language: "he"
+tests:
+  - sentences:
+      - "סגור את התריסים"
+      - "תסגור את התריס"
+      - "תוריד את התריסים כאן"
+      - "הורידי את התריס"
+    slots:
+      domain: "cover"
+      device_class: "blind"
+    response: "התריס נסגר"
+
+  - sentences:
+      - "סגרי את הוילונות"
+    slots:
+      domain: "cover"
+      device_class: "curtain"
+    response: "הווילון נסגר"

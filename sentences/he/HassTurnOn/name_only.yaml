@@ -6,15 +6,24 @@ language: "he"
 data:
   # on-able domains
   - sentences:
-      - "(הדלק|הדליקי|הדלקה|להדליק|תדליק[י]) [את] [של] [ה]{name}"
+      - "<turn_on> [את] [של] [ה]{name}"
     example: "הדלק את האור הראשי"
     name_domains: "default"
     response: "default"
 
   # covers
   - sentences:
-      - "(פתח[י]|תפתח[י]) [את] [ה]{name}"
+      - "<open> [את] [ה]{name}"
+      - "<raise> [את] [ה]{name}"
     example: "פתח את הווילון"
     name_domains:
       - "cover"
     response: "cover"
+
+  # "open" is also everyday Hebrew for turning a device on. This block comes
+  # after the covers, so a cover with the same name still wins.
+  - sentences:
+      - "<open> [את] [ה]{name}"
+    example: "פתח את הרדיו"
+    name_domains: "default"
+    response: "default"

@@ -1,0 +1,15 @@
+---
+# HassTurnOn - device_class_cover
+# example: open the windows in here
+# slots:
+# - {domain}
+# - {device_class}
+# context_area: true
+
+language: "he"
+data:
+  - sentences:
+      - "(<open>|<raise>) [את] [ה]{cover_classes:device_class} [<here>]"
+    example: "פתח את התריסים"
+    inferred_domain: "cover"
+    response: "cover_device_class"

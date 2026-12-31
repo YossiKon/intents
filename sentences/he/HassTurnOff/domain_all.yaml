@@ -1,0 +1,13 @@
+---
+# HassTurnOff - domain_all
+# example: turn off all the lights in the house
+# slots: {domain}
+# context_area: false
+
+language: "he"
+data:
+  - sentences:
+      - "(<turn_off>|<close>) [את] [כל] [ה]<lights> (בבית|בכל הבית|של [כל ]הבית)"
+    example: "כבה את כל האורות בבית"
+    inferred_domain: "light"
+    response: "light_all"

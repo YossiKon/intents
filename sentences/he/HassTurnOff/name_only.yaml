@@ -6,15 +6,24 @@ language: "he"
 data:
   # off-able domains
   - sentences:
-      - "(כב[ה|י]|כיבוי|לכבות|תכב[ה|י]) [את] [של] [ה]{name}"
+      - "<turn_off> [את] [של] [ה]{name}"
     example: "כבה את האור הראשי"
     name_domains: "default"
     response: "default"
 
   # covers
   - sentences:
-      - "(סגור|ס[י]גרי|תסגור|תסגרי) [את] [ה]{name}"
+      - "<close> [את] [ה]{name}"
+      - "<lower> [את] [ה]{name}"
     example: "סגור את הווילון"
     name_domains:
       - "cover"
     response: "cover"
+
+  # "close" is also everyday Hebrew for turning a device off. This block comes
+  # after the covers, so a cover with the same name still wins.
+  - sentences:
+      - "<close> [את] [ה]{name}"
+    example: "סגור את הרדיו"
+    name_domains: "default"
+    response: "default"

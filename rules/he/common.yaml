@@ -2,3 +2,9 @@ language: he
 expansion_rules:
   is: (האם|יש[ (ה|ב)])
   here: (כאן|פה|בחדר הזה|בחדר)
+  # what people call the lights and the fans, alone and before the name of a room
+  lights: (אור|אורות|תאורה|מנורה|מנורות)
+  lights_of: (אור|אורות|תאורת|מנורת|מנורות)
+  fans: (מאוורר|מאורר|מאווררים|מאוררים)
+  fans_of: (מאוורר|מאורר|מאווררי|מאוררי)
+  in_area: (ב|של [ה]){area}

@@ -5,7 +5,22 @@ language: "he"
 entities:
   - name: "אור ראשי"
     domain: "light"
+  - name: "מנורת שולחן"
+    domain: "light"
+  - name: "אורות גינה"
+    domain: "switch"
+  - name: "רדיו"
+    domain: "media_player"
   - name: "וילון"
+    domain: "cover"
+  - name: "תריס"
+    domain: "cover"
+  - name: "דלת מוסך"
+    domain: "cover"
+  # the same name for a cover and a switch: "open" goes to the cover
+  - name: "שער"
+    domain: "switch"
+  - name: "שער"
     domain: "cover"
 
 tests:
@@ -17,9 +32,38 @@ tests:
       - "להדליק את אור ראשי"
       - "תדליק את אור ראשי"
       - "תדליקי את אור ראשי"
+      - "הפעל את אור ראשי"
+      - "הפעילי את אור ראשי"
+      - "להפעיל את אור ראשי"
+      - "תפעיל את אור ראשי"
+      - "תפעילי את אור ראשי"
     slots:
       name: "אור ראשי"
     response: "אור ראשי הופעל"
+
+  - sentences:
+      - "הפעל את הרדיו"
+      - "פתח את הרדיו"
+      - "פתחי את הרדיו"
+      - "לפתוח את הרדיו"
+      - "תפתח את הרדיו"
+      - "תפתחי את הרדיו"
+    slots:
+      name: "רדיו"
+    response: "רדיו הופעל"
+
+  # the reply agrees with the name: feminine, plural
+  - sentences:
+      - "תדליק לי את מנורת שולחן"
+    slots:
+      name: "מנורת שולחן"
+    response: "מנורת שולחן הופעלה"
+
+  - sentences:
+      - "תפעיל את אורות גינה"
+    slots:
+      name: "אורות גינה"
+    response: "אורות גינה הופעלו"
 
   # covers
   - sentences:
@@ -27,6 +71,36 @@ tests:
       - "פתחי את וילון"
       - "תפתח את וילון"
       - "תפתחי את וילון"
+      - "לפתוח את הוילון"
     slots:
       name: "וילון"
     response: "וילון נפתח"
+
+  - sentences:
+      - "פתח את התריס"
+      - "הרם את התריס"
+      - "הרימי את התריס"
+      - "להרים את התריס"
+      - "תרים את התריס"
+      - "תרימי את התריס"
+      - "העלה את התריס"
+      - "העלי את התריס"
+      - "להעלות את התריס"
+      - "תעלה את התריס"
+      - "תעלי את התריס"
+    slots:
+      name: "תריס"
+    response: "תריס נפתח"
+
+  - sentences:
+      - "פתח את השער"
+      - "תפתח את השער"
+    slots:
+      name: "שער"
+    response: "שער נפתח"
+
+  - sentences:
+      - "תפתח לי את דלת מוסך"
+    slots:
+      name: "דלת מוסך"
+    response: "דלת מוסך נפתחה"

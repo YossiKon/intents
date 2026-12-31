@@ -8,14 +8,18 @@ language: "he"
 data:
   # lights
   - sentences:
-      - "(כב[ה|י]|כיבוי|לכבות|תכב[ה|י]) [של] [את] [כל] [ה](אור|אורות) ב{area}"
+      - "<turn_off> [של] [את] [כל] [ה]<lights> <in_area>"
+      - "<close> [את] [כל] [ה]<lights> <in_area>"
+      - "(<turn_off>|<close>) [את] [כל] <lights_of> ה{area}"
     example: "כבה את האורות במטבח"
     inferred_domain: "light"
     response: "lights_area"
 
   # fans
   - sentences:
-      - "(כב[ה|י]|כיבוי|לכבות|תכב[ה|י]) [של] [את] [כל] [ה](מאוורר|מאורר|מאווררים|מאוררים) ב{area}"
+      - "<turn_off> [של] [את] [כל] [ה]<fans> <in_area>"
+      - "<close> [את] [כל] [ה]<fans> <in_area>"
+      - "(<turn_off>|<close>) [את] [כל] <fans_of> ה{area}"
     example: "כבה את המאווררים במטבח"
     inferred_domain: "fan"
     response: "fans_area"

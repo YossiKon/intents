@@ -44,9 +44,9 @@ lists:
         out: blind
       - in: תריסים
         out: blind
-      - in: וילון
+      - in: "[ו]וילון"
         out: curtain
-      - in: וילונות
+      - in: "[ו]וילונות"
         out: curtain
       - in: דלתות
         out: door

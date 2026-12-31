@@ -2,9 +2,32 @@ language: he
 responses:
   intents:
     HassTurnOn:
-      default: "{{ slots.name }} הופעל"
+      # The verb follows the first word of the name, which is its main noun:
+      # "ים" and "ות" are plural, "ה" and "ת" are feminine
+      default: >-
+        {% set first = slots.name.split() | first %}
+        {{ slots.name }}
+        {{ 'הופעלו' if first[-2:] in ['ים', 'ות'] else 'הופעלה' if first[-1:] in ['ה', 'ת'] else 'הופעל' }}
       lights_area: האורות ב{{ slots.area }} הודלקו
       fans_area: המאווררים ב{{ slots.area }} הופעלו
-      cover: "{{ slots.name }} נפתח"
+      cover: >-
+        {% set first = slots.name.split() | first %}
+        {{ slots.name }}
+        {{ 'נפתחו' if first[-2:] in ['ים', 'ות'] else 'נפתחה' if first[-1:] in ['ה', 'ת'] else 'נפתח' }}
       cover_area: "{{ slots.area }} נפתח"
-      cover_device_class: "{{ slots.device_class }} נפתח"
+      cover_device_class: >-
+        {% set kinds = {
+          "awning": "סוכך",
+          "blind": "תריס",
+          "curtain": "ווילון",
+          "door": "דלת",
+          "garage": "דלת חניה",
+          "gate": "שער",
+          "shade": "צלייה",
+          "shutter": "תריס הצללה",
+          "window": "חלון"
+        } %}
+        {% set kind = kinds.get(slots.device_class, slots.device_class) %}
+        {% set first = kind.split() | first %}
+        {{ kind if ' ' in kind else 'ה' ~ kind }}
+        {{ 'נפתחו' if first[-2:] in ['ים', 'ות'] else 'נפתחה' if first[-1:] in ['ה', 'ת'] else 'נפתח' }}

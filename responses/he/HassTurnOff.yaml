@@ -2,9 +2,33 @@ language: he
 responses:
   intents:
     HassTurnOff:
-      default: "{{ slots.name }} כובה"
+      # The verb follows the first word of the name, which is its main noun:
+      # "ים" and "ות" are plural, "ה" and "ת" are feminine
+      default: >-
+        {% set first = slots.name.split() | first %}
+        {{ slots.name }}
+        {{ 'כובו' if first[-2:] in ['ים', 'ות'] else 'כובתה' if first[-1:] in ['ה', 'ת'] else 'כובה' }}
       lights_area: האורות ב{{ slots.area }} כובו
+      light_all: כל האורות בבית כובו
       fans_area: המאווררים ב{{ slots.area }} כובו
-      cover: "{{ slots.name }} נסגר"
+      cover: >-
+        {% set first = slots.name.split() | first %}
+        {{ slots.name }}
+        {{ 'נסגרו' if first[-2:] in ['ים', 'ות'] else 'נסגרה' if first[-1:] in ['ה', 'ת'] else 'נסגר' }}
       cover_area: "{{ slots.area }} נסגר"
-      cover_device_class: "{{ slots.device_class }} נסגר"
+      cover_device_class: >-
+        {% set kinds = {
+          "awning": "סוכך",
+          "blind": "תריס",
+          "curtain": "ווילון",
+          "door": "דלת",
+          "garage": "דלת חניה",
+          "gate": "שער",
+          "shade": "צלייה",
+          "shutter": "תריס הצללה",
+          "window": "חלון"
+        } %}
+        {% set kind = kinds.get(slots.device_class, slots.device_class) %}
+        {% set first = kind.split() | first %}
+        {{ kind if ' ' in kind else 'ה' ~ kind }}
+        {{ 'נסגרו' if first[-2:] in ['ים', 'ות'] else 'נסגרה' if first[-1:] in ['ה', 'ת'] else 'נסגר' }}

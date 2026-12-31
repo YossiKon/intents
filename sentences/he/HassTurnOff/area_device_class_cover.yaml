@@ -8,7 +8,8 @@
 language: "he"
 data:
   - sentences:
-      - "(סגור|ס[י]גרי|תסגור|תסגרי) [את] [ה]{cover_classes:device_class} ב{area}"
+      - "(<close>|<lower>) [את] [כל] [ה]{cover_classes:device_class} <in_area>"
+      - "(<close>|<lower>) [את] {cover_classes:device_class} ה{area}"
     example: "סגור את הווילונות בסלון"
     inferred_domain: "cover"
     response: "cover_device_class"

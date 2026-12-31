@@ -1,0 +1,21 @@
+---
+# HassTurnOn - device_class_cover
+
+language: "he"
+tests:
+  - sentences:
+      - "פתח את התריסים"
+      - "תפתח את התריס"
+      - "תרים את התריסים כאן"
+      - "העלה את התריס"
+    slots:
+      domain: "cover"
+      device_class: "blind"
+    response: "התריס נפתח"
+
+  - sentences:
+      - "פתחי את הווילונות"
+    slots:
+      domain: "cover"
+      device_class: "curtain"
+    response: "הווילון נפתח"
