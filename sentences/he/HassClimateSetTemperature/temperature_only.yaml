@@ -5,6 +5,6 @@
 language: "he"
 data:
   - sentences:
-      - "(קבע[י]|הגדר|הגדירי|שנ[ה|י]|שינוי) [את ה]<temp> ל{temperature}[[ ]°| מעלות]"
+      - "<set_temp> [את ה](<temp>|מזגן) (ל[-]|על ){temperature}[[ ]°| מעלות]"
     example: "קבע את הטמפרטורה ל20 מעלות"
     response: "default"

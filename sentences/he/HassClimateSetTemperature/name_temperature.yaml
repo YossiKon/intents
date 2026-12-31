@@ -1,0 +1,15 @@
+---
+# HassClimateSetTemperature - name_temperature
+# example: set the EcoBee to 30 degrees
+# slots:
+# - {name}
+# - {temperature}
+
+language: "he"
+data:
+  - sentences:
+      - "<set_temp> [את] [ה]{name} (ל[-]|על ){temperature}[[ ]°| מעלות]"
+    example: "שים את התרמוסטט על 24 מעלות"
+    name_domains:
+      - "climate"
+    response: "default"

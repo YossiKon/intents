@@ -5,7 +5,7 @@
 language: "he"
 data:
   - sentences:
-      - "<timer_set> [את] [ה]טיימר ל{timer_hours:hours} שעות"
-      - "טיימר ל{timer_hours:hours} שעות"
+      - "<timer_for>{timer_hours:hours} שעות"
+      - "<timer_for>{timer_hour_words:hours}"
     example: "קבע טיימר ל2 שעות"
     response: "default"

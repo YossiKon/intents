@@ -6,7 +6,7 @@ language: "he"
 data:
   - sentences:
       - "<what_is> [ה]<temp> [של] [ה]{name}"
-      - "כמה (חם|קר|חמים|קריר) ב{name}"
+      - "<how_warm> ב{name}"
     example: "מה הטמפרטורה של התרמוסטט"
     name_domains:
       - "climate"

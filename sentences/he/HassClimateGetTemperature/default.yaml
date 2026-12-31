@@ -4,6 +4,6 @@
 language: "he"
 data:
   - sentences:
-      - "<what_is> [ה]<temp>"
+      - "(<which_temp>|<how_warm>) [<now>] [<here>] [<now>]"
     example: "מה הטמפרטורה"
     response: "default"

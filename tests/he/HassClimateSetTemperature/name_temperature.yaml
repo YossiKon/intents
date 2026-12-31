@@ -1,0 +1,18 @@
+---
+# HassClimateSetTemperature - name_temperature
+
+language: "he"
+entities:
+  - name: "תרמוסטט"
+    domain: "climate"
+
+tests:
+  - sentences:
+      - "שים את התרמוסטט על 20 מעלות"
+      - "קבע את התרמוסטט ל20 מעלות"
+      - "תשני את התרמוסטט ל-20"
+      - "תעלה את התרמוסטט ל-20 מעלות"
+    slots:
+      name: "תרמוסטט"
+      temperature: 20
+    response: "הטמפרטורה שונתה ל-20 מעלות"

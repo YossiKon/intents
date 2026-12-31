@@ -1,0 +1,32 @@
+language: he
+lists:
+  # Whole amounts that are said without a number
+  timer_hour_words:
+    values:
+      - in: (שעה|שעה אחת)
+        out: 1
+      - in: שעתיים
+        out: 2
+  timer_minute_words:
+    values:
+      - in: (דקה|דקה אחת)
+        out: 1
+      - in: רבע שעה
+        out: 15
+      - in: חצי שעה
+        out: 30
+      - in: שלושת רבעי שעה
+        out: 45
+  timer_second_words:
+    values:
+      - in: (שני[י]ה|שני[י]ה אחת)
+        out: 1
+      - in: חצי דקה
+        out: 30
+  # "an hour and a half", "two hours and a quarter"
+  timer_hour_parts:
+    values:
+      - in: רבע
+        out: 15
+      - in: חצי
+        out: 30

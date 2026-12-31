@@ -4,6 +4,7 @@
 language: "he"
 data:
   - sentences:
-      - "(נקה|נקי|שאב|שאבי|שאב אבק|שאבי אבק) <here>"
+      - "<clean> [אבק|את הרצפה] <here>"
+      - "<send_vacuum> (לנקות|לשאוב) [אבק|את הרצפה] <here>"
     example: "נקה כאן"
     response: "default"

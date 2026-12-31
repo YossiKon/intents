@@ -7,7 +7,8 @@
 language: "he"
 data:
   - sentences:
-      - "(קבע[י]|הגדר|הגדירי|שנ[ה|י]|שינוי) [את ה]<temp> ב{area} ל{temperature}[[ ]°| מעלות]"
-      - "(קבע[י]|הגדר|הגדירי|שנ[ה|י]|שינוי) <temp> {area} ל{temperature}[[ ]°| מעלות]"
+      - "<set_temp> [את ה](<temp>|מזגן) (ב|של [ה]){area} (ל[-]|על ){temperature}[[ ]°| מעלות]"
+      - "<set_temp> [את] מזגן ה{area} (ל[-]|על ){temperature}[[ ]°| מעלות]"
+      - "<set_temp> <temp> {area} ל[-]{temperature}[[ ]°| מעלות]"
     example: "שנה את הטמפרטורה בסלון ל20 מעלות"
     response: "default"

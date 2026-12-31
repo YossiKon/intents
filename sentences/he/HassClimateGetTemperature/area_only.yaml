@@ -5,7 +5,6 @@
 language: "he"
 data:
   - sentences:
-      - "<what_is> [ה]<temp> ב{area}"
-      - "כמה (חם|קר|חמים|קריר) ב{area}"
+      - "(<which_temp>|<how_warm>) [<now>] ב{area} [<now>]"
     example: "כמה חם בסלון"
     response: "default"
